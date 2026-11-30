@@ -16,7 +16,7 @@ import { experiences } from '~/data';
           class="section-title text-2xl sm:text-4xl font-extrabold text-slate-100 scroll-animate delay-100"
         >
           {{ $t('experience.title') }}
-          <span class="text-[#0145f2]">
+          <span class="text-blue-400">
             {{ $t('experience.title_accent') }}
           </span>
         </h2>

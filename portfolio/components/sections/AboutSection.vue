@@ -7,6 +7,8 @@ import {
   Linkedin,
   Github,
 } from 'lucide-vue-next';
+import { quickInfo } from '~/data';
+
 const { t } = useI18n();
 
 const techBadges = [
@@ -18,15 +20,8 @@ const techBadges = [
 ];
 
 const bentoStats = [
-  { value: '1+', labelUz: 'Yillik tajriba', suffix: '' },
-  { value: '100%', labelUz: 'Clean code', suffix: '' },
-];
-
-const quickInfoItems = [
-  { icon: 'location', labelUz: 'Joylashuv', valueUz: 'Toshkent, UZ' },
-  { icon: 'status', labelUz: 'Holat', valueUz: 'Ishga tayyor' },
-  { icon: 'availability', labelUz: 'Format', valueUz: 'Masofaviy / Ofis' },
-  { icon: 'focus', labelUz: "Yo'nalish", valueUz: 'Frontend' },
+  { value: '1+', labelKey: 'about.stats.experience' },
+  { value: '100%', labelKey: 'about.stats.clean_code' },
 ];
 </script>
 
@@ -39,14 +34,14 @@ const quickInfoItems = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <!-- Section Title for Mobile (Hidden on Desktop where it's in the Bio card) -->
       <div class="md:hidden mb-8 text-center">
-        <h2
-          id="about-heading"
+        <p
           class="text-3xl font-bold text-white mt-2"
           style="font-family: 'Space Grotesk', sans-serif"
+          aria-hidden="true"
         >
           {{ t('about.title') }}
-          <span class="text-blue-500"> {{ t('about.title_accent') }}</span>
-        </h2>
+          <span class="text-blue-400"> {{ t('about.title_accent') }}</span>
+        </p>
       </div>
 
       <!-- Bento Grid Layout -->
@@ -79,7 +74,7 @@ const quickInfoItems = [
             <p
               class="text-blue-400 font-semibold tracking-wide text-sm uppercase"
             >
-              Frontend Developer
+              {{ t('about.role_label') }}
             </p>
           </div>
         </div>
@@ -90,35 +85,35 @@ const quickInfoItems = [
         >
           <div class="hidden md:block mb-6">
             <h2
+              id="about-heading"
               class="text-3xl lg:text-4xl font-bold text-white"
               style="font-family: 'Space Grotesk', sans-serif"
             >
               {{ t('about.title') }}
-              <span class="text-blue-500">{{ t('about.title_accent') }}</span>
+              <span class="text-blue-400">{{ t('about.title_accent') }}</span>
             </h2>
           </div>
 
           <p
             class="text-lg sm:text-xl font-medium text-slate-200 leading-relaxed mb-5"
           >
-            Dasturlashga bo'lgan ishtiyoqim real muammolarni hal qiluvchi,
-            tezkor va qulay interfeyslar yaratishga qaratilgan.
+            {{ t('about.bio_lead') }}
           </p>
-          <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
-            <strong class="text-white font-semibold">React.js, Next.js</strong>
-            va
-            <strong class="text-white font-semibold">TypeScript</strong>
-            yordamida ishlab chiqarishga tayyor ilovalar quraman. Haqiqiy
-            foydalanuvchilarga xizmat qiluvchi
-            <strong class="text-white font-semibold"
-              >e-commerce platforma</strong
-            >
-            va
-            <strong class="text-white font-semibold">5 000+ buyurtmani</strong>
-            qayta ishlagan multi-xizmat Telegram WebApp ilovasini yaratdim.
-            Asosiy e'tiborim toza arxitektura, moslashuvchan dizayn va yuqori
-            ishlash unumdorligiga qaratiladi.
-          </p>
+          <i18n-t
+            keypath="about.bio_body"
+            tag="p"
+            class="text-sm sm:text-base text-slate-300 leading-relaxed"
+          >
+            <template #stack>
+              <strong class="text-white font-semibold">{{ t('about.bio_stack') }}</strong>
+            </template>
+            <template #ecommerce>
+              <strong class="text-white font-semibold">{{ t('about.bio_ecommerce') }}</strong>
+            </template>
+            <template #orders>
+              <strong class="text-white font-semibold">{{ t('about.bio_orders') }}</strong>
+            </template>
+          </i18n-t>
         </div>
 
         <!-- 3. Stats Card (Wide) -->
@@ -140,7 +135,7 @@ const quickInfoItems = [
               >
               <span
                 class="text-xs sm:text-sm text-blue-400 uppercase tracking-wider font-semibold"
-                >{{ stat.labelUz }}</span
+                >{{ t(stat.labelKey) }}</span
               >
             </div>
           </div>
@@ -153,7 +148,7 @@ const quickInfoItems = [
           <h3
             class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-5"
           >
-            Texnologiyalar
+            {{ t('about.cards.technologies') }}
           </h3>
           <div class="flex flex-wrap gap-2.5">
             <span
@@ -181,45 +176,45 @@ const quickInfoItems = [
           <h3
             class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-5"
           >
-            Qisqacha
+            {{ t('about.cards.quick_info') }}
           </h3>
           <ul class="space-y-4">
             <li
-              v-for="item in quickInfoItems"
+              v-for="item in quickInfo"
               :key="item.icon"
               class="flex items-center justify-between gap-4"
             >
               <div class="flex items-center gap-3">
                 <MapPin
                   v-if="item.icon === 'location'"
-                  class="w-4 h-4 text-blue-500"
+                  class="w-4 h-4 text-blue-400"
                   :stroke-width="2.5"
                   aria-hidden="true"
                 />
                 <Briefcase
                   v-else-if="item.icon === 'status'"
-                  class="w-4 h-4 text-blue-500"
+                  class="w-4 h-4 text-blue-400"
                   :stroke-width="2.5"
                   aria-hidden="true"
                 />
                 <Clock
                   v-else-if="item.icon === 'availability'"
-                  class="w-4 h-4 text-blue-500"
+                  class="w-4 h-4 text-blue-400"
                   :stroke-width="2.5"
                   aria-hidden="true"
                 />
                 <Code2
                   v-else-if="item.icon === 'focus'"
-                  class="w-4 h-4 text-blue-500"
+                  class="w-4 h-4 text-blue-400"
                   :stroke-width="2.5"
                   aria-hidden="true"
                 />
                 <span class="text-sm font-medium text-slate-400">{{
-                  item.labelUz
+                  t(item.labelKey)
                 }}</span>
               </div>
               <span class="text-sm font-bold text-slate-200 text-right">{{
-                item.valueUz
+                t(item.valueKey)
               }}</span>
             </li>
           </ul>
@@ -232,7 +227,7 @@ const quickInfoItems = [
           <h3
             class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-5"
           >
-            Tarmoqlar
+            {{ t('about.cards.socials') }}
           </h3>
           <div class="flex flex-row lg:flex-col gap-3 h-full justify-center">
             <a

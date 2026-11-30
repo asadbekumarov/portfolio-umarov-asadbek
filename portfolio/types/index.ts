@@ -40,6 +40,7 @@ export interface ExperienceItem {
 export interface Project {
   key: string;
   title: string;
+  titleKey?: string;
   categoryKey: string;
   icon: string;
   statusKey: string;

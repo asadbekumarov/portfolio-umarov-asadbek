@@ -263,6 +263,26 @@ const heroCards = computed(() => [
               {{ t('hero.cta_view') }}
             </a>
             <a
+              href="#contact"
+              class="btn-secondary"
+              @click.prevent="scrollToSection('#contact')"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              {{ t('hero.cta_contact') }}
+            </a>
+            <a
               href="/resume.pdf"
               target="_blank"
               download="Asadbek_Umarov_Resume.pdf"
@@ -468,7 +488,7 @@ const heroCards = computed(() => [
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #4ade80;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -492,9 +512,12 @@ const heroCards = computed(() => [
 }
 
 .pc-sub {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: #94a3b8;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pc-footer {
@@ -513,12 +536,12 @@ const heroCards = computed(() => [
 }
 
 .pc-tech-pill {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-family: monospace;
   padding: 0.15rem 0.45rem;
   border-radius: 0.375rem;
   background: rgba(1, 69, 242, 0.12);
-  color: #6ea4ff;
+  color: #93c5fd;
   border: 1px solid rgba(1, 69, 242, 0.25);
   white-space: nowrap;
 }
@@ -570,8 +593,8 @@ const heroCards = computed(() => [
 .hero-role {
   font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-  font-weight: 500;
-  color: #0145f2;
+  font-weight: 600;
+  color: #60a5fa;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }

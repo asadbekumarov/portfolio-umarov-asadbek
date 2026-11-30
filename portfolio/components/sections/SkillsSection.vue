@@ -156,7 +156,7 @@ import { skillCategories } from '~/data';
               <h3 class="text-sm font-semibold leading-tight text-slate-200">
                 {{ $t(`${cat.categoryKey}.title`) }}
               </h3>
-              <p class="text-xs mt-0.5 text-slate-500 leading-snug">
+              <p class="text-xs mt-0.5 text-slate-400 leading-snug">
                 {{ $t(`${cat.categoryKey}.description`) }}
               </p>
             </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, nextTick, onUnmounted } from 'vue';
 import { projects, experiments } from '~/data';
 
 const localePath = useLocalePath();
@@ -17,22 +17,52 @@ const hasMore = computed(() => activeProjects.value.length > INITIAL_SHOW);
 
 const lightboxImage = ref<string | null>(null);
 const lightboxTitle = ref<string>('');
+const lightboxCloseBtn = ref<HTMLButtonElement | null>(null);
+let previouslyFocusedEl: HTMLElement | null = null;
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') closeLightbox();
+}
 
 function openLightbox(image: string, title: string) {
+  previouslyFocusedEl =
+    typeof document !== 'undefined'
+      ? (document.activeElement as HTMLElement | null)
+      : null;
   lightboxImage.value = image;
   lightboxTitle.value = title;
-  document.body.style.overflow = 'hidden';
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = 'hidden';
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('keydown', onKeydown);
+  }
+  nextTick(() => {
+    lightboxCloseBtn.value?.focus();
+  });
 }
 
 function closeLightbox() {
   lightboxImage.value = null;
   lightboxTitle.value = '';
-  document.body.style.overflow = '';
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = '';
+  }
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', onKeydown);
+  }
+  previouslyFocusedEl?.focus();
+  previouslyFocusedEl = null;
 }
 
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') closeLightbox();
-}
+onUnmounted(() => {
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = '';
+  }
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', onKeydown);
+  }
+});
 </script>
 
 <template>
@@ -71,7 +101,7 @@ function onKeydown(e: KeyboardEvent) {
 
             <!-- Status Badge -->
             <div
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase border whitespace-nowrap shrink-0"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase border whitespace-nowrap shrink-0"
               :class="
                 project.statusKey.includes('development')
                   ? 'bg-amber-500/10 text-amber-500 border-amber-500/20'
@@ -193,7 +223,7 @@ function onKeydown(e: KeyboardEvent) {
               target="_blank"
               rel="noopener noreferrer"
               class="px-3.5 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-center text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 border border-slate-700/60"
-              :aria-label="`${project.title} GitHub repository`"
+              :aria-label="`${project.titleKey ? $t(project.titleKey) : project.title} GitHub repository`"
             >
               <svg
                 width="16"
@@ -274,14 +304,14 @@ function onKeydown(e: KeyboardEvent) {
             <!-- Top Row: Category & Status -->
             <div class="flex items-center justify-between gap-2 sm:gap-3 mb-4">
               <span
-                class="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-slate-400 whitespace-nowrap truncate"
+                class="text-xs font-bold tracking-wider uppercase text-slate-400 whitespace-nowrap truncate"
               >
                 {{ $t(`projects.categories.${item.categoryKey}`) }}
               </span>
 
               <!-- Status Badge -->
               <div
-                class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase border bg-amber-500/10 text-amber-400 border-amber-500/20 whitespace-nowrap shrink-0"
+                class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase border bg-amber-500/10 text-amber-400 border-amber-500/20 whitespace-nowrap shrink-0"
               >
                 <span
                   class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.8)]"
@@ -292,9 +322,9 @@ function onKeydown(e: KeyboardEvent) {
 
             <!-- Title -->
             <h4
-              class="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors min-h-[3.5rem] flex items-start"
+              class="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors"
             >
-              {{ item.title }}
+              {{ item.titleKey ? $t(item.titleKey) : item.title }}
             </h4>
 
             <!-- Description -->
@@ -374,7 +404,7 @@ function onKeydown(e: KeyboardEvent) {
                     ? 'px-3.5 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-center text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 border border-slate-700/60'
                     : 'flex-1 bg-blue-600 hover:bg-blue-500 text-white rounded-xl py-2.5 px-4 text-center text-sm font-semibold transition-colors flex items-center justify-center gap-2',
                 ]"
-                :aria-label="`${item.title} GitHub repository`"
+                :aria-label="`${item.titleKey ? $t(item.titleKey) : item.title} GitHub repository`"
               >
                 <svg
                   width="16"
@@ -410,9 +440,9 @@ function onKeydown(e: KeyboardEvent) {
           :aria-label="`${lightboxTitle} preview`"
           tabindex="-1"
           @click.self="closeLightbox"
-          @keydown="onKeydown"
         >
           <button
+            ref="lightboxCloseBtn"
             type="button"
             class="lightbox-close"
             aria-label="Close preview"
@@ -483,8 +513,8 @@ function onKeydown(e: KeyboardEvent) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);

@@ -16,9 +16,10 @@ import {
 import { contacts } from '~/data';
 import type { ContactCard } from '~/types';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const copiedKey = ref<string | null>(null);
+const copyErrorKey = ref<string | null>(null);
 let copyTimeout: ReturnType<typeof setTimeout> | null = null;
 
 const telegramContact = computed(() => contacts.find((c) => c.icon === 'telegram'));
@@ -44,20 +45,52 @@ const isExternal = (card: ContactCard): boolean => {
   );
 };
 
-const copyValue = async (card: ContactCard) => {
-  if (typeof window === 'undefined' || !navigator?.clipboard) return;
-
+const fallbackCopy = (text: string): boolean => {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
   try {
-    await navigator.clipboard.writeText(card.value);
-    copiedKey.value = card.icon;
-
-    if (copyTimeout) clearTimeout(copyTimeout);
-    copyTimeout = setTimeout(() => {
-      copiedKey.value = null;
-    }, 2000);
+    ok = document.execCommand('copy');
   } catch {
-    // Fallback if clipboard API is blocked
+    ok = false;
+  } finally {
+    document.body.removeChild(textarea);
   }
+  return ok;
+};
+
+const copyValue = async (card: ContactCard) => {
+  if (typeof window === 'undefined') return;
+  copyErrorKey.value = null;
+
+  let copied = false;
+  if (navigator?.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(card.value);
+      copied = true;
+    } catch {
+      copied = fallbackCopy(card.value);
+    }
+  } else {
+    copied = fallbackCopy(card.value);
+  }
+
+  if (copyTimeout) clearTimeout(copyTimeout);
+  if (copied) {
+    copiedKey.value = card.icon;
+  } else {
+    copyErrorKey.value = card.icon;
+  }
+
+  copyTimeout = setTimeout(() => {
+    copiedKey.value = null;
+    copyErrorKey.value = null;
+  }, 2000);
 };
 
 const handleSubmit = async () => {
@@ -79,6 +112,7 @@ const handleSubmit = async () => {
         subject: form.subject.trim(),
         message: form.message.trim(),
         company_website: form.company_website,
+        locale: locale.value,
       },
     });
 
@@ -127,9 +161,9 @@ onUnmounted(() => {
       <div class="text-center mb-10 sm:mb-14 px-2">
         <!-- Section Label Badge -->
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0145f2]/10 border border-[#0145f2]/25 text-[#0145f2] text-xs font-semibold uppercase tracking-wider mb-3 scroll-animate"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0145f2]/15 border border-[#0145f2]/35 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-3 scroll-animate"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-[#0145f2]" />
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-400" />
           <span>{{ $t('contact.label') }}</span>
         </div>
 
@@ -202,11 +236,11 @@ onUnmounted(() => {
                     </div>
 
                     <div class="flex-1 min-w-0">
-                      <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">
+                      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-0.5">
                         {{ $t(card.labelKey) }}
                       </p>
                       <p
-                        class="text-sm font-semibold truncate text-slate-200 group-hover/item:text-[#0145f2] transition-colors"
+                        class="text-sm font-semibold truncate text-slate-200 group-hover/item:text-blue-400 transition-colors"
                       >
                         {{ card.value }}
                       </p>
@@ -218,28 +252,34 @@ onUnmounted(() => {
                     <!-- Copy Button -->
                     <button
                       type="button"
-                      class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors relative cursor-pointer"
-                      :title="copiedKey === card.icon ? $t('contact.copied') : $t('contact.copy')"
+                      class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors relative cursor-pointer"
+                      :title="copiedKey === card.icon ? $t('contact.copied') : copyErrorKey === card.icon ? $t('contact.copy_failed') : $t('contact.copy')"
                       :aria-label="`${$t('contact.copy')} ${card.value}`"
                       @click.stop="copyValue(card)"
                     >
                       <Check
                         v-if="copiedKey === card.icon"
-                        class="w-4 h-4 text-emerald-400 animate-in fade-in zoom-in duration-150"
+                        class="w-4 h-4 text-emerald-400 transition-transform duration-150 scale-100"
+                        aria-hidden="true"
+                      />
+                      <AlertCircle
+                        v-else-if="copyErrorKey === card.icon"
+                        class="w-4 h-4 text-rose-400 transition-transform duration-150"
                         aria-hidden="true"
                       />
                       <Copy
                         v-else
-                        class="w-4 h-4 opacity-60 group-hover/item:opacity-100 transition-opacity"
+                        class="w-4 h-4 opacity-70 group-hover/item:opacity-100 transition-opacity"
                         aria-hidden="true"
                       />
 
                       <!-- Tooltip -->
                       <span
-                        v-if="copiedKey === card.icon"
-                        class="absolute -top-7 right-0 text-[10px] font-semibold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap animate-in fade-in zoom-in duration-150"
+                        v-if="copiedKey === card.icon || copyErrorKey === card.icon"
+                        class="absolute -top-7 right-0 text-xs font-semibold px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap transition-opacity duration-150"
+                        :class="copiedKey === card.icon ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500 text-white'"
                       >
-                        {{ $t('contact.copied') }}
+                        {{ copiedKey === card.icon ? $t('contact.copied') : $t('contact.copy_failed') }}
                       </span>
                     </button>
 
@@ -249,8 +289,8 @@ onUnmounted(() => {
                       :href="card.href"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="p-2 rounded-lg text-slate-500 hover:text-white transition-colors"
-                      :aria-label="`${$t(card.labelKey)} (yangi oynada ochiladi)`"
+                      class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-white transition-colors"
+                      :aria-label="`${$t(card.labelKey)} (${$t('contact.opens_new_window')})`"
                     >
                       <ExternalLink
                         class="w-4 h-4 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 transition-transform duration-200"
@@ -326,7 +366,7 @@ onUnmounted(() => {
             <!-- ── Success State View ── -->
             <div
               v-if="isSuccess"
-              class="py-12 px-4 text-center flex flex-col items-center justify-center flex-1 space-y-5 animate-in fade-in zoom-in duration-300 relative z-10"
+              class="py-12 px-4 text-center flex flex-col items-center justify-center flex-1 space-y-5 transition-all duration-300 relative z-10"
             >
               <div
                 class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.25)]"
@@ -344,7 +384,7 @@ onUnmounted(() => {
                 </p>
               </div>
 
-              <div class="pt-2 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+              <div class="pt-2 flex justify-center w-full sm:w-auto">
                 <button
                   type="button"
                   class="btn-primary w-full sm:w-auto px-6 py-2.5 text-sm cursor-pointer"
@@ -352,17 +392,6 @@ onUnmounted(() => {
                 >
                   {{ $t('contact.form.send_another') }}
                 </button>
-
-                <a
-                  v-if="telegramContact"
-                  :href="telegramContact.href"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-secondary w-full sm:w-auto px-6 py-2.5 text-sm"
-                >
-                  <Send class="w-4 h-4 text-sky-400" />
-                  <span>{{ $t('contact.cta_telegram') }}</span>
-                </a>
               </div>
             </div>
 

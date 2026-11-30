@@ -57,10 +57,10 @@ import { education } from '~/data';
               >
                 {{ edu.institution }}
               </h3>
-              <p class="text-sm sm:text-base font-semibold mt-0.5 text-sky-600">
+              <p class="text-sm sm:text-base font-semibold mt-0.5 text-sky-400">
                 {{ $t(`education.items.${edu.key}.program`) }}
               </p>
-              <p class="text-xs sm:text-sm mt-0.5 text-slate-500">
+              <p class="text-xs sm:text-sm mt-0.5 text-slate-400">
                 {{ $t(`education.items.${edu.key}.credential`) }}
               </p>
 

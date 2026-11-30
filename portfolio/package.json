@@ -23,17 +23,13 @@
     "nuxt": "^3.13.0",
     "nuxt-schema-org": "^6.2.7",
     "prettier": "^3.9.10",
-    "sharp": "^0.35.5",
-    "simple-icons": "^16.35.0",
     "typescript": "^5.5.0",
     "vue": "^3.4.0",
     "vue-router": "^4.3.0",
-    "vue-tsc": "^3.3.13",
-    "wawoff2": "^2.0.1"
+    "vue-tsc": "^3.3.13"
   },
   "dependencies": {
     "gsap": "^3.15.0",
-    "lucide-vue-next": "^1.0.0",
-    "mathjs": "^15.2.0"
+    "lucide-vue-next": "^1.0.0"
   }
 }

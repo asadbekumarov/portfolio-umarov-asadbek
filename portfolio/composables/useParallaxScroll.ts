@@ -16,6 +16,8 @@ export function useParallaxScroll() {
   // SSR guard
   if (import.meta.server) return;
 
+  let onScrollHandler: (() => void) | null = null;
+
   onMounted(() => {
     // 1. Vestibular trigger — reduced motion so'ragan foydalanuvchida to'liq o'chirish
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,19 +38,21 @@ export function useParallaxScroll() {
       ticking = false;
     };
 
-    const onScroll = () => {
+    onScrollHandler = () => {
       if (!ticking) {
         requestAnimationFrame(update);
         ticking = true;
       }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScrollHandler, { passive: true });
     update(); // Sahifa yuklanganda boshlang'ich qiymatni o'rnat
+  });
 
-    // Cleanup
-    onUnmounted(() => {
-      window.removeEventListener('scroll', onScroll);
-    });
+  onUnmounted(() => {
+    if (onScrollHandler) {
+      window.removeEventListener('scroll', onScrollHandler);
+      onScrollHandler = null;
+    }
   });
 }

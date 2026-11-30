@@ -3,14 +3,39 @@ export default defineEventHandler(async (event) => {
   const token = config.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN;
   const chatId = config.telegramChatId || process.env.TELEGRAM_CHAT_ID;
 
+  const body = await readBody(event);
+  const acceptLang = getHeader(event, 'accept-language') || '';
+  const isEn =
+    body?.locale === 'en' ||
+    (!body?.locale && acceptLang.toLowerCase().startsWith('en'));
+
+  const msg = {
+    configMissing: isEn
+      ? 'Telegram bot configuration is missing'
+      : 'Telegram bot sozlamalari mavjud emas',
+    nameShort: isEn
+      ? 'Name must be at least 2 characters long'
+      : "Ism kamida 2 ta belgidan iborat bo'lishi kerak",
+    contactRequired: isEn
+      ? 'Contact information is required'
+      : "Aloqa ma'lumotlari kiritilishi shart",
+    messageShort: isEn
+      ? 'Message must be at least 5 characters long'
+      : "Xabar matni kamida 5 ta belgidan iborat bo'lishi kerak",
+    telegramError: isEn
+      ? 'Failed to send message via Telegram'
+      : 'Telegramga yuborishda xatolik yuz berdi',
+    serverError: isEn
+      ? 'A server error occurred. Please try again.'
+      : "Serverda xatolik yuz berdi. Iltimos, qaytadan urinib ko'ring.",
+  };
+
   if (!token || !chatId) {
     throw createError({
       statusCode: 500,
-      statusMessage: 'Telegram bot sozlamalari mavjud emas',
+      statusMessage: msg.configMissing,
     });
   }
-
-  const body = await readBody(event);
 
   // Honeypot spam protection
   if (body?.company_website) {
@@ -25,21 +50,21 @@ export default defineEventHandler(async (event) => {
   if (!name || name.length < 2) {
     throw createError({
       statusCode: 400,
-      statusMessage: "Ism kamida 2 ta belgidan iborat bo'lishi kerak",
+      statusMessage: msg.nameShort,
     });
   }
 
   if (!contact || contact.length < 3) {
     throw createError({
       statusCode: 400,
-      statusMessage: "Aloqa ma'lumotlari kiritilishi shart",
+      statusMessage: msg.contactRequired,
     });
   }
 
   if (!message || message.length < 5) {
     throw createError({
       statusCode: 400,
-      statusMessage: "Xabar matni kamida 5 ta belgidan iborat bo'lishi kerak",
+      statusMessage: msg.messageShort,
     });
   }
 
@@ -101,7 +126,7 @@ export default defineEventHandler(async (event) => {
       console.error('[Telegram Error]', data);
       throw createError({
         statusCode: 502,
-        statusMessage: data.description || 'Telegramga yuborishda xatolik yuz berdi',
+        statusMessage: data.description || msg.telegramError,
       });
     }
 
@@ -116,8 +141,7 @@ export default defineEventHandler(async (event) => {
     console.error('[Telegram Network Error]', error);
     throw createError({
       statusCode: 500,
-      statusMessage:
-        'Serverda xatolik yuz berdi. Iltimos, qaytadan urinib ko\'ring.',
+      statusMessage: msg.serverError,
     });
   }
 });

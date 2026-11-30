@@ -21,7 +21,19 @@
     "stats": {
       "projects": "Completed Projects",
       "experience": "Year of Experience",
-      "remote": "Remote Ready"
+      "remote": "Remote Ready",
+      "clean_code": "Clean Code"
+    },
+    "bio_lead": "My passion for software engineering is focused on building fast, intuitive interfaces that solve real-world problems.",
+    "bio_body": "I build production-ready applications with {stack}. I developed a live {ecommerce} serving real customers and a multi-service Telegram WebApp that processed {orders}. My core focus is clean architecture, responsive design, and high performance.",
+    "bio_stack": "React.js, Next.js, and TypeScript",
+    "bio_ecommerce": "e-commerce platform",
+    "bio_orders": "5,000+ orders",
+    "role_label": "Frontend Developer",
+    "cards": {
+      "technologies": "Technologies",
+      "quick_info": "Quick Info",
+      "socials": "Socials"
     },
     "info": {
       "location": "Location",
@@ -89,6 +101,7 @@
     }
   },
   "experience": {
+    "label": "Experience",
     "title": "Professional",
     "title_accent": "Journey",
     "current": "Present",
@@ -124,6 +137,7 @@
     }
   },
   "projects": {
+    "label": "Projects",
     "title": "Selected",
     "title_accent": "Works",
     "view_all": "View All Projects",
@@ -146,6 +160,7 @@
       "screenshot": "Screenshot"
     },
     "experiments": {
+      "badge": "In Progress",
       "title": "Experiments",
       "title_accent": "& Pet Projects",
       "subtitle": "Personal experiments and prototypes exploring modern technologies and ideas."
@@ -215,6 +230,7 @@
         ]
       },
       "dinna": {
+        "title": "Psychology Platform",
         "subtitle": "Modern Web Platform for Practicing Psychologist",
         "description": "A modern multilingual (UZ/RU/EN) platform developed for a practicing psychologist. Features a 3-minute interactive mental state quiz, showcase of services, and an automated system routing application submissions directly to Telegram groups/channels.",
         "highlights": [
@@ -233,6 +249,7 @@
         ]
       },
       "ilhom_begimqulov": {
+        "title": "Ilhom Begimqulov — Business Consulting",
         "subtitle": "B2B Business Consulting & Strategic Diagnostics Web Platform",
         "description": "A premium multilingual (UZ/RU/EN) web platform designed for a B2B business consultant. Features automated Cal.com booking for strategic diagnostics, an interactive business assessment test, and a Telegram bot integration routing inquiries to a private group.",
         "highlights": [
@@ -244,6 +261,7 @@
     }
   },
   "education": {
+    "label": "Education",
     "title": "Academic",
     "title_accent": "Knowledge",
     "curriculum": "Curriculum",
@@ -295,6 +313,8 @@
     },
     "copy": "Copy",
     "copied": "Copied!",
+    "copy_failed": "Copy failed",
+    "opens_new_window": "opens in a new tab",
     "cta_email": "Send Me an Email",
     "cta_telegram": "Message on Telegram",
     "direct_title": "Direct Contact",

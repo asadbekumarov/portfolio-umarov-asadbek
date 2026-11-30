@@ -21,7 +21,19 @@
     "stats": {
       "projects": "Tugallangan loyihalar",
       "experience": "Yillik tajriba",
-      "remote": "Masofaviy (Remote) ishlash"
+      "remote": "Masofaviy (Remote) ishlash",
+      "clean_code": "Clean code"
+    },
+    "bio_lead": "Dasturlashga bo'lgan ishtiyoqim real muammolarni hal qiluvchi, tezkor va qulay interfeyslar yaratishga qaratilgan.",
+    "bio_body": "{stack} yordamida ishlab chiqarishga tayyor ilovalar quraman. Haqiqiy foydalanuvchilarga xizmat qiluvchi {ecommerce} va {orders} qayta ishlagan multi-xizmat Telegram WebApp ilovasini yaratdim. Asosiy e'tiborim toza arxitektura, moslashuvchan dizayn va yuqori ishlash unumdorligiga qaratiladi.",
+    "bio_stack": "React.js, Next.js va TypeScript",
+    "bio_ecommerce": "e-commerce platforma",
+    "bio_orders": "5 000+ buyurtmani",
+    "role_label": "Frontend Developer",
+    "cards": {
+      "technologies": "Texnologiyalar",
+      "quick_info": "Qisqacha",
+      "socials": "Tarmoqlar"
     },
     "info": {
       "location": "Joylashuv",
@@ -47,6 +59,7 @@
     "role": "Frontend Developer (React / Next.js)",
     "tagline": "React, Next.js va TypeScript yordamida veb hamda mobil ilovalar yarataman. Ko'p xizmatli Telegram WebApp loyihasida ishlaganman va haqiqiy mijozlar uchun e-commerce sayt yaratganman.",
     "location": "Toshkent, O'zbekiston",
+    "open_to_work": "To'liq stavka va stajirovka uchun ochiq",
     "cta_view": "Loyihalarni ko'rish",
     "cta_contact": "Bog'lanish",
     "cards": {
@@ -92,6 +105,9 @@
     "title": "Professional",
     "title_accent": "Yo'l",
     "current": "Hozirgi vaqt",
+    "open_to_work": "Ishga tayyor",
+    "seeking": "Qidirilmoqda",
+    "cta_talk": "Gaplashamiz",
     "items": {
       "soft_turtkul": {
         "role": "Frilanser",
@@ -214,6 +230,7 @@
         ]
       },
       "dinna": {
+        "title": "Psixologiya Platformasi",
         "subtitle": "Amaliyotchi psixolog uchun veb-platforma",
         "description": "Amaliyotchi psixolog uchun ishlab chiqilgan ko‘p tilli (UZ/RU/EN) zamonaviy platforma. Foydalanuvchilar uchun 3 daqiqalik interaktiv ruhiy holat diagnostikasi (Quiz), xizmatlar taqdimoti hamda arizalarni to‘g‘ridan-to‘g‘ri Telegram guruh/kanaliga yetkazuvchi avtomatlashtirilgan tizimni yaratdim.",
         "highlights": [
@@ -232,6 +249,7 @@
         ]
       },
       "ilhom_begimqulov": {
+        "title": "Ilhom Begimqulov — Biznes Konsalting",
         "subtitle": "B2B biznes-konsalting va strategik diagnostika veb-platformasi",
         "description": "B2B biznes-konsultant uchun ishlab chiqilgan premium darajadagi ko'p tilli (UZ/RU/EN) veb-platforma. Strategik diagnostika uchun avtomatlashtirilgan Cal.com bron qilish tizimi, interaktiv biznes test va arizalarni Telegram guruhga yetkazuvchi bot integratsiyasiga ega.",
         "highlights": [
@@ -295,6 +313,8 @@
     },
     "copy": "Nusxalash",
     "copied": "Nusxalandi!",
+    "copy_failed": "Nusxalab bo'lmadi",
+    "opens_new_window": "yangi oynada ochiladi",
     "cta_email": "Menga email yuboring",
     "cta_telegram": "Telegram orqali yozish",
     "direct_title": "To'g'ridan-to'g'ri aloqa",
@@ -315,7 +335,7 @@
       "submit": "Xabarni yuborish",
       "submitting": "Yuborilmoqda...",
       "success_title": "Xabaringiz muvaffaqiyatli yuborildi!",
-      "success_desc": "Xabaringiz Telegram guruhimga yetib bordi. Tez orada siz bilan bog'lanaman.",
+      "success_desc": "Xabaringiz Telegramimga yetib bordi. Tez orada siz bilan bog'lanaman.",
       "send_another": "Yana xabar yuborish",
       "error_required": "Iltimos, ismingiz, aloqa ma'lumotingiz va xabarni to'liq kiriting.",
       "error_generic": "Xabar yuborishda xatolik yuz berdi. Iltimos, Telegram orqali to'g'ridan-to'g'ri yozing."

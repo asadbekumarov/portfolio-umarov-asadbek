@@ -212,7 +212,7 @@
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #0145f2; /* Electric Blue */
+    color: #60a5fa;
   }
 
   .section-title {
@@ -229,7 +229,7 @@
 
   .gradient-text,
   .gradient-text-animated {
-    color: #0145f2;
+    color: #60a5fa;
     background: transparent;
     -webkit-text-fill-color: initial;
   }

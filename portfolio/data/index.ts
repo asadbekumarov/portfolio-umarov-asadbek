@@ -71,8 +71,8 @@ export const contacts: ContactCard[] = [
   {
     icon: 'telegram',
     labelKey: 'contact.cards.telegram',
-    value: '@Asad_umarov',
-    href: 'https://t.me/Asad_umarov',
+    value: '@asadbek_umarov',
+    href: 'https://t.me/asadbek_umarov',
     external: true,
   },
 ];
@@ -182,6 +182,7 @@ export const experiments: Project[] = [
   {
     key: 'dinna',
     title: 'Psixologiya Platformasi',
+    titleKey: 'projects.items.dinna.title',
     categoryKey: 'web_platform',
     icon: '🧠',
     link: 'https://dinna-psixologiya.vercel.app/',
@@ -204,6 +205,7 @@ export const experiments: Project[] = [
   {
     key: 'ilhom_begimqulov',
     title: 'Ilhom Begimqulov — Biznes Konsalting',
+    titleKey: 'projects.items.ilhom_begimqulov.title',
     categoryKey: 'web_platform',
     icon: '💼',
     link: 'https://ilhom-begimqulov.vercel.app/',
@@ -273,19 +275,19 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       {
         name: 'JavaScript (ES6+)',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+        icon: '/icons/javascript.svg',
       },
       {
         name: 'TypeScript',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+        icon: '/icons/typescript.svg',
       },
       {
         name: 'HTML5',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+        icon: '/icons/html5.svg',
       },
       {
         name: 'CSS3',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
+        icon: '/icons/css3.svg',
       },
     ],
   },
@@ -295,15 +297,15 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       {
         name: 'React.js',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+        icon: '/icons/react.svg',
       },
       {
         name: 'Next.js',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+        icon: '/icons/nextjs.svg',
       },
       {
         name: 'React Native',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+        icon: '/icons/react-native.svg',
       },
     ],
   },
@@ -313,11 +315,11 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       {
         name: 'Tailwind CSS',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+        icon: '/icons/tailwind.svg',
       },
       {
         name: 'CSS Modules',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
+        icon: '/icons/cssmodules.svg',
       },
       { name: 'Responsive Design', icon: '📐', isEmoji: true },
       { name: 'Mobile-First', icon: '📲', isEmoji: true },
@@ -329,11 +331,11 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       {
         name: 'RTK Query',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg',
+        icon: '/icons/redux.svg',
       },
       {
         name: 'Redux Toolkit',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg',
+        icon: '/icons/redux.svg',
       },
       { name: 'REST APIs', icon: '🌐', isEmoji: true },
       { name: 'Async/Await', icon: '⏳', isEmoji: true },
@@ -345,23 +347,23 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       {
         name: 'Git',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+        icon: '/icons/git.svg',
       },
       {
         name: 'GitHub',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
+        icon: '/icons/github.svg',
       },
       {
         name: 'VS Code',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg',
+        icon: '/icons/vscode.svg',
       },
       {
         name: 'Figma',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg',
+        icon: '/icons/figma.svg',
       },
       {
         name: 'npm / yarn',
-        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg',
+        icon: '/icons/npm.svg',
       },
     ],
   },

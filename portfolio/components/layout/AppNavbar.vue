@@ -115,9 +115,16 @@ const scrollToSection = (href: string): void => {
           </li>
         </ul>
 
-        <!-- Desktop Language -->
-        <div class="hidden lg:flex items-center gap-5">
+        <!-- Desktop Language & CTA -->
+        <div class="hidden lg:flex items-center gap-3">
           <LanguageSwitcher />
+          <a
+            href="#contact"
+            class="btn-primary px-4 py-2 text-sm rounded-xl"
+            @click.prevent="scrollToSection('#contact')"
+          >
+            {{ t('nav.hire_me') }}
+          </a>
         </div>
 
         <!-- Mobile / Tablet Right Actions -->
@@ -201,6 +208,17 @@ const scrollToSection = (href: string): void => {
               </a>
             </li>
           </ul>
+
+          <!-- Mobile CTA -->
+          <div class="mt-4">
+            <a
+              href="#contact"
+              class="btn-primary w-full justify-center py-3 text-base"
+              @click.prevent="scrollToSection('#contact')"
+            >
+              {{ t('nav.hire_me') }}
+            </a>
+          </div>
 
           <!-- Bottom info & copyright -->
           <div

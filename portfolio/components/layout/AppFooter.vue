@@ -56,7 +56,7 @@ const { scrollToTop, scrollToSection } = useNavigation();
         <!-- Navigation -->
         <div class="lg:col-span-4 flex flex-col items-center sm:items-start">
           <p
-            class="text-[11px] font-bold tracking-widest uppercase mb-4 text-slate-400"
+            class="text-xs font-bold tracking-widest uppercase mb-4 text-slate-400"
           >
             {{ t('nav.navigation') || 'Navigation' }}
           </p>
@@ -79,7 +79,7 @@ const { scrollToTop, scrollToSection } = useNavigation();
         <!-- Connect -->
         <div class="lg:col-span-4 flex flex-col items-center sm:items-start">
           <p
-            class="text-[11px] font-bold tracking-widest uppercase mb-4 text-slate-400"
+            class="text-xs font-bold tracking-widest uppercase mb-4 text-slate-400"
           >
             {{ t('nav.connect') || 'Connect' }}
           </p>
@@ -95,7 +95,7 @@ const { scrollToTop, scrollToSection } = useNavigation();
               :target="social.external ? '_blank' : undefined"
               :rel="social.external ? 'noopener noreferrer' : undefined"
               :aria-label="t(social.labelKey)"
-              class="w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-200 bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15]"
+              class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors duration-200 bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15]"
             >
               <!-- LinkedIn -->
               <svg
@@ -222,7 +222,7 @@ const { scrollToTop, scrollToSection } = useNavigation();
         <div class="flex items-center gap-4 order-1 sm:order-2">
           <!-- Back to Top -->
           <button
-            class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15] transition-colors duration-200"
+            class="flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15] transition-colors duration-200"
             aria-label="Back to top"
             @click="scrollToTop"
           >

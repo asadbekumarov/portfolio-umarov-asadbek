@@ -27,12 +27,23 @@ export function useCursorSpotlight() {
     cx = lerp(cx, tx, LERP);
     cy = lerp(cy, ty, LERP);
     setProps();
-    raf.id = requestAnimationFrame(tick);
+
+    if (Math.abs(tx - cx) > 0.25 || Math.abs(ty - cy) > 0.25) {
+      raf.id = requestAnimationFrame(tick);
+    } else {
+      cx = tx;
+      cy = ty;
+      setProps();
+      raf.id = 0;
+    }
   };
 
   const onMove = (e: MouseEvent) => {
     tx = e.clientX;
     ty = e.clientY;
+    if (!raf.id) {
+      raf.id = requestAnimationFrame(tick);
+    }
   };
 
   onMounted(() => {
@@ -42,11 +53,13 @@ export function useCursorSpotlight() {
     if (!isPointerFine) return;
 
     window.addEventListener('mousemove', onMove, { passive: true });
-    raf.id = requestAnimationFrame(tick);
   });
 
   onUnmounted(() => {
     window.removeEventListener('mousemove', onMove);
-    if (raf.id) cancelAnimationFrame(raf.id);
+    if (raf.id) {
+      cancelAnimationFrame(raf.id);
+      raf.id = 0;
+    }
   });
 }
