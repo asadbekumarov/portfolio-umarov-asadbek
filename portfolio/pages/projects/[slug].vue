@@ -11,7 +11,7 @@ const slug = computed(() => (route.params.slug as string) || '');
 if (slug.value !== 'darrov') {
   throw createError({
     statusCode: 404,
-    statusMessage: 'Case study not found',
+    statusMessage: t('case_study.not_found'),
     fatal: true,
   });
 }
@@ -98,7 +98,7 @@ const nextTab = () => {
           <NuxtLink
             :to="localePath('/')"
             class="font-cloudes text-xl sm:text-2xl tracking-wide text-white hover:text-[#0145F2] transition-colors"
-            aria-label="Umarov.A — Home"
+            :aria-label="`Umarov.A — ${$t('nav.home')}`"
           >
             Umarov<span class="text-[#0145F2]">.A</span>
           </NuxtLink>

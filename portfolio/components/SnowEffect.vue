@@ -68,7 +68,7 @@ const toggleSnow = () => {
     type="button"
     class="snow-toggle"
     :aria-pressed="isSnowEnabled"
-    :aria-label="isSnowEnabled ? 'Snow effect on' : 'Snow effect off'"
+    :aria-label="isSnowEnabled ? $t('common.snow_effect_on') : $t('common.snow_effect_off')"
     @click="toggleSnow"
   >
     ❄️

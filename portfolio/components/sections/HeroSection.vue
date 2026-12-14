@@ -86,7 +86,7 @@ const heroCards = computed(() => [
   <section
     id="hero"
     class="relative min-h-screen flex items-center overflow-hidden"
-    aria-label="Introduction"
+    :aria-label="t('common.introduction')"
   >
     <div class="section-container relative z-10 w-full py-20 sm:py-28 lg:py-32">
       <div class="hero-grid">
@@ -108,7 +108,7 @@ const heroCards = computed(() => [
           </p>
 
           <!-- Tech badges with icons -->
-          <ul class="tech-list hero-tech" aria-label="Tech stack">
+          <ul class="tech-list hero-tech" :aria-label="t('common.tech_stack')">
             <li v-for="tech in techStack" :key="tech.name" class="tech-badge">
               <!-- React icon -->
               <svg
@@ -314,7 +314,7 @@ const heroCards = computed(() => [
         <div
           class="hero-right hero-code-wrap hidden lg:flex items-center justify-center relative z-10 w-full mt-10 lg:mt-0"
         >
-          <div class="card-swap-stage" aria-label="Featured projects showcase">
+          <div class="card-swap-stage" :aria-label="t('common.featured_projects_showcase')">
             <VCardSwap
               :item-count="heroCards.length"
               :width="cardWidth"

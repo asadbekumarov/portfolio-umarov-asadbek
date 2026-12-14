@@ -10,7 +10,10 @@
     "contact": "Contact",
     "hire_me": "Hire Me",
     "navigation": "Navigation",
-    "connect": "Connect"
+    "connect": "Connect",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "home": "Home"
   },
   "about": {
     "title": "Passionate about building",
@@ -297,7 +300,8 @@
       "portfolio": "My portfolio website",
       "email": "Send me an email",
       "phone": "Call me"
-    }
+    },
+    "top": "Top"
   },
   "contact": {
     "label": "Get in Touch",
@@ -428,6 +432,24 @@
         "subtitle": "Project outcomes, metrics, and business impact",
         "content": "• Core frontend delivered: SMS OTP authentication, restaurants and menus, branch-specific services, and promo banners successfully integrated with a live backend.\n• Screens and bottom navigation ready for taxi, shops, and handyman services. Taxi and cart remained UI-only at this milestone.\n• Zero installation friction: Users open and access the application seamlessly inside Telegram."
       }
-    }
+    },
+    "not_found": "Case study not found"
+  },
+  "common": {
+    "close_preview": "Close preview",
+    "preview": "preview",
+    "full_preview": "full preview",
+    "repository": "repository",
+    "skills": "skills",
+    "skill_categories": "Skill categories",
+    "topics_covered": "Topics covered",
+    "technologies_studied": "Technologies studied",
+    "key_achievements": "Key achievements",
+    "introduction": "Introduction",
+    "tech_stack": "Tech stack",
+    "featured_projects_showcase": "Featured projects showcase",
+    "technology_stack_showcase": "Technology stack showcase",
+    "snow_effect_on": "Snow effect on",
+    "snow_effect_off": "Snow effect off"
   }
 }

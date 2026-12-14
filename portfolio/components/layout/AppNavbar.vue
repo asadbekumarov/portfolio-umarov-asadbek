@@ -84,7 +84,7 @@ const scrollToSection = (href: string): void => {
         : 'py-4 sm:py-5 bg-transparent',
     ]"
     role="navigation"
-    aria-label="Main navigation"
+    :aria-label="t('nav.navigation')"
   >
     <div class="section-container">
       <div class="relative z-50 flex items-center justify-between gap-3">
@@ -92,7 +92,7 @@ const scrollToSection = (href: string): void => {
         <a
           href="#"
           class="group flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shrink-0 select-none py-1"
-          aria-label="Umarov.A — back to top"
+          :aria-label="`Umarov.A — ${t('footer.back_to_top')}`"
           @click.prevent="scrollToTop"
         >
           <span
@@ -134,7 +134,7 @@ const scrollToSection = (href: string): void => {
             type="button"
             class="p-2.5 rounded-xl transition-all duration-200 hover:bg-white/10 active:scale-95 text-slate-200 border-none outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             :aria-label="
-              isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
+              isMenuOpen ? t('nav.menu_close') : t('nav.menu_open')
             "
             :aria-expanded="isMenuOpen"
             aria-controls="mobile-menu"

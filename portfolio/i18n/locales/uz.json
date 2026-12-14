@@ -10,7 +10,10 @@
     "contact": "Bog'lanish",
     "hire_me": "Band qilish",
     "navigation": "Navigatsiya",
-    "connect": "Bog'lanish"
+    "connect": "Bog'lanish",
+    "menu_open": "Menyuni ochish",
+    "menu_close": "Menyuni yopish",
+    "home": "Bosh sahifa"
   },
   "about": {
     "title": "Dasturlash va yaratishga bo'lgan",
@@ -297,7 +300,8 @@
       "portfolio": "Mening portfoliom",
       "email": "Xabar yuborish",
       "phone": "Qo'ng'iroq qilish"
-    }
+    },
+    "top": "Tepaga"
   },
   "contact": {
     "label": "Bog'lanish",
@@ -428,6 +432,24 @@
         "subtitle": "Loyiha natijalari va erishilgan ko’rsatkichlar",
         "content": "• Frontendning asosiy qismi tayyor bo’ldi: SMS OTP bilan kirish, restoranlar va taomlar menyusi, filial bo’yicha xizmatlar va reklama bannerlari real backend’ga ulandi.\n• Taksi, do’kon va usta xizmatlari uchun sahifalar va pastki navigatsiya tayyor. Taksi va savat bu bosqichda interfeys sifatida qoldi.\n• Foydalanuvchi ilovani o’rnatmasdan, Telegram ichida ochib ishlatadi."
       }
-    }
+    },
+    "not_found": "Case study topilmadi"
+  },
+  "common": {
+    "close_preview": "Ko'rinishni yopish",
+    "preview": "ko'rinishi",
+    "full_preview": "to'liq ko'rinishi",
+    "repository": "repozitoriysi",
+    "skills": "ko'nikmalari",
+    "skill_categories": "Ko'nikma turlari",
+    "topics_covered": "O'rganilgan mavzular",
+    "technologies_studied": "O'rganilgan texnologiyalar",
+    "key_achievements": "Asosiy natijalar",
+    "introduction": "Kirish",
+    "tech_stack": "Texnologiyalar",
+    "featured_projects_showcase": "Tanlanggan loyihalar",
+    "technology_stack_showcase": "Texnologiyalar",
+    "snow_effect_on": "Qor effekti yoqilgan",
+    "snow_effect_off": "Qor effekti o'chirilgan"
   }
 }

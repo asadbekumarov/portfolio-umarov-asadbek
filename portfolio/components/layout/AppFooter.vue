@@ -223,10 +223,10 @@ const { scrollToTop, scrollToSection } = useNavigation();
           <!-- Back to Top -->
           <button
             class="flex items-center gap-2 min-w-[44px] min-h-[44px] px-4 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15] transition-colors duration-200"
-            aria-label="Back to top"
+            :aria-label="t('footer.back_to_top')"
             @click="scrollToTop"
           >
-            <span class="text-xs font-medium">Top</span>
+            <span class="text-xs font-medium">{{ t('footer.top') }}</span>
             <svg
               width="12"
               height="12"

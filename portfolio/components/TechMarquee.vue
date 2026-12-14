@@ -39,7 +39,7 @@ const bottomItems = [
 </script>
 
 <template>
-  <section class="marquee-section" aria-label="Technology stack showcase">
+  <section class="marquee-section" :aria-label="$t('common.technology_stack_showcase')">
     <!-- ── Top row: left → right ── -->
     <div class="marquee-track-wrap" aria-hidden="true">
       <ul class="marquee-track marquee-ltr" role="list">

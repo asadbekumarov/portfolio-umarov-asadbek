@@ -137,7 +137,7 @@ import { education } from '~/data';
 
             <ul
               class="grid sm:grid-cols-2 gap-x-6 gap-y-3"
-              aria-label="Topics covered"
+              :aria-label="$t('common.topics_covered')"
             >
               <li
                 v-for="i in edu.highlightCount"
@@ -177,7 +177,7 @@ import { education } from '~/data';
             >
               {{ $t('education.technologies') }}
             </h4>
-            <div class="flex flex-wrap gap-2" aria-label="Technologies studied">
+            <div class="flex flex-wrap gap-2" :aria-label="$t('common.technologies_studied')">
               <span v-for="tag in edu.tags" :key="tag" class="tag-pill">
                 {{ tag }}
               </span>

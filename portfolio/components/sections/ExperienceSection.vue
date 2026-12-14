@@ -88,7 +88,7 @@ import { experiences } from '~/data';
             </p>
 
             <!-- Achievements list -->
-            <ul class="space-y-2 sm:space-y-2.5" aria-label="Key achievements">
+            <ul class="space-y-2 sm:space-y-2.5" :aria-label="$t('common.key_achievements')">
               <li
                 v-for="i in exp.achievementCount"
                 :key="i"

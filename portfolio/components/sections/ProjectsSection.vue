@@ -223,7 +223,7 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="px-3.5 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-center text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 border border-slate-700/60"
-              :aria-label="`${project.titleKey ? $t(project.titleKey) : project.title} GitHub repository`"
+              :aria-label="`${project.titleKey ? $t(project.titleKey) : project.title} GitHub ${$t('common.repository')}`"
             >
               <svg
                 width="16"
@@ -404,7 +404,7 @@ onUnmounted(() => {
                     ? 'px-3.5 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-center text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 border border-slate-700/60'
                     : 'flex-1 bg-blue-600 hover:bg-blue-500 text-white rounded-xl py-2.5 px-4 text-center text-sm font-semibold transition-colors flex items-center justify-center gap-2',
                 ]"
-                :aria-label="`${item.titleKey ? $t(item.titleKey) : item.title} GitHub repository`"
+                :aria-label="`${item.titleKey ? $t(item.titleKey) : item.title} GitHub ${$t('common.repository')}`"
               >
                 <svg
                   width="16"
@@ -437,7 +437,7 @@ onUnmounted(() => {
           class="lightbox-backdrop"
           role="dialog"
           aria-modal="true"
-          :aria-label="`${lightboxTitle} preview`"
+          :aria-label="`${lightboxTitle} ${$t('common.preview')}`"
           tabindex="-1"
           @click.self="closeLightbox"
         >
@@ -445,7 +445,7 @@ onUnmounted(() => {
             ref="lightboxCloseBtn"
             type="button"
             class="lightbox-close"
-            aria-label="Close preview"
+            :aria-label="$t('common.close_preview')"
             @click="closeLightbox"
           >
             <svg
@@ -466,7 +466,7 @@ onUnmounted(() => {
             <p class="lightbox-title">{{ lightboxTitle }}</p>
             <img
               :src="lightboxImage"
-              :alt="`${lightboxTitle} full preview`"
+              :alt="`${lightboxTitle} ${$t('common.full_preview')}`"
               class="lightbox-img"
               loading="lazy"
               decoding="async"

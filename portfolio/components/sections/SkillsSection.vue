@@ -24,7 +24,7 @@ import { skillCategories } from '~/data';
       <div
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
         role="list"
-        aria-label="Skill categories"
+        :aria-label="$t('common.skill_categories')"
       >
         <div
           v-for="(cat, index) in skillCategories"
@@ -172,7 +172,7 @@ import { skillCategories } from '~/data';
           <div
             class="flex flex-wrap gap-2 mt-auto"
             role="list"
-            :aria-label="`${$t(`${cat.categoryKey}.title`)} skills`"
+            :aria-label="`${$t(`${cat.categoryKey}.title`)} ${$t('common.skills')}`"
           >
             <span
               v-for="skill in cat.skills"
