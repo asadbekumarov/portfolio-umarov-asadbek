@@ -79,9 +79,9 @@ export const contacts: ContactCard[] = [
 
 export const navLinks: NavLink[] = [
   { labelKey: 'nav.about', href: '#about' },
-  { labelKey: 'nav.skills', href: '#skills' },
-  { labelKey: 'nav.experience', href: '#experience' },
   { labelKey: 'nav.projects', href: '#projects' },
+  { labelKey: 'nav.experience', href: '#experience' },
+  { labelKey: 'nav.skills', href: '#skills' },
   { labelKey: 'nav.education', href: '#education' },
   { labelKey: 'nav.contact', href: '#contact' },
 ];
@@ -304,6 +304,14 @@ export const skillCategories: SkillCategory[] = [
         icon: '/icons/nextjs.svg',
       },
       {
+        name: 'Vue.js',
+        icon: '/icons/vue.svg',
+      },
+      {
+        name: 'Nuxt',
+        icon: '/icons/nuxt.svg',
+      },
+      {
         name: 'React Native',
         icon: '/icons/react-native.svg',
       },
@@ -321,8 +329,6 @@ export const skillCategories: SkillCategory[] = [
         name: 'CSS Modules',
         icon: '/icons/cssmodules.svg',
       },
-      { name: 'Responsive Design', icon: '📐', isEmoji: true },
-      { name: 'Mobile-First', icon: '📲', isEmoji: true },
     ],
   },
   {
@@ -330,15 +336,14 @@ export const skillCategories: SkillCategory[] = [
     icon: 'state',
     skills: [
       {
-        name: 'RTK Query',
-        icon: '/icons/redux.svg',
-      },
-      {
         name: 'Redux Toolkit',
         icon: '/icons/redux.svg',
       },
+      {
+        name: 'RTK Query',
+        icon: '/icons/redux.svg',
+      },
       { name: 'REST APIs', icon: '🌐', isEmoji: true },
-      { name: 'Async/Await', icon: '⏳', isEmoji: true },
     ],
   },
   {

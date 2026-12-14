@@ -195,7 +195,7 @@ onUnmounted(() => {
               <!-- Header -->
               <div class="flex items-center gap-3 mb-6 pb-5 border-b border-white/[0.06]">
                 <div
-                  class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#0145f2]/10 border border-[#0145f2]/20 text-[#0145f2] flex-shrink-0"
+                  class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#0145f2]/10 border border-[#0145f2]/20 text-blue-400 flex-shrink-0"
                   aria-hidden="true"
                 >
                   <Sparkles class="w-5 h-5" />
@@ -226,7 +226,7 @@ onUnmounted(() => {
                     :aria-label="`${$t(card.labelKey)}: ${card.value}`"
                   >
                     <div
-                      class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#0145f2]/10 border border-[#0145f2]/20 text-[#0145f2] group-hover/item:scale-105 group-hover/item:bg-[#0145f2]/20 transition-all duration-200"
+                      class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#0145f2]/10 border border-[#0145f2]/20 text-blue-400 group-hover/item:scale-105 group-hover/item:bg-[#0145f2]/20 transition-all duration-200"
                       aria-hidden="true"
                     >
                       <Mail v-if="card.icon === 'email'" class="w-4 h-4" />
@@ -348,7 +348,7 @@ onUnmounted(() => {
             <!-- Form Header -->
             <div class="flex items-center gap-3 mb-6 pb-5 border-b border-white/[0.06] relative z-10">
               <div
-                class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#0145f2]/10 border border-[#0145f2]/20 text-[#0145f2] flex-shrink-0"
+                class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#0145f2]/10 border border-[#0145f2]/20 text-blue-400 flex-shrink-0"
                 aria-hidden="true"
               >
                 <MessageSquare class="w-5 h-5" />
@@ -441,7 +441,7 @@ onUnmounted(() => {
                       required
                       maxlength="100"
                       :placeholder="$t('contact.form.name_placeholder')"
-                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#0145f2] focus:ring-2 focus:ring-[#0145f2]/20 transition-all"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
                     >
                   </div>
 
@@ -461,7 +461,7 @@ onUnmounted(() => {
                       required
                       maxlength="100"
                       :placeholder="$t('contact.form.contact_placeholder')"
-                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#0145f2] focus:ring-2 focus:ring-[#0145f2]/20 transition-all"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
                     >
                   </div>
                 </div>
@@ -480,7 +480,7 @@ onUnmounted(() => {
                     type="text"
                     maxlength="150"
                     :placeholder="$t('contact.form.subject_placeholder')"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#0145f2] focus:ring-2 focus:ring-[#0145f2]/20 transition-all"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
                   >
                 </div>
 
@@ -500,7 +500,7 @@ onUnmounted(() => {
                     required
                     maxlength="3000"
                     :placeholder="$t('contact.form.message_placeholder')"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#0145f2] focus:ring-2 focus:ring-[#0145f2]/20 transition-all resize-none"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1e]/80 border border-white/10 text-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
                   />
                 </div>
               </div>

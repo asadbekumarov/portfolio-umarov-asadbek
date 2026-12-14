@@ -187,5 +187,6 @@ useSchemaOrg([
 </script>
 
 <template>
+  <SnowEffect />
   <NuxtPage />
 </template>

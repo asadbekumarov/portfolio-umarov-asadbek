@@ -354,9 +354,9 @@ const heroCards = computed(() => [
 
                   <!-- Project Meta -->
                   <div class="pc-content">
-                    <div class="flex items-center justify-between gap-2">
-                      <h2 class="pc-title">{{ heroCards[index]?.title }}</h2>
-                      <span class="pc-sub">{{
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                      <h2 class="pc-title shrink-0">{{ heroCards[index]?.title }}</h2>
+                      <span class="pc-sub min-w-0">{{
                         heroCards[index]?.subtitle
                       }}</span>
                     </div>

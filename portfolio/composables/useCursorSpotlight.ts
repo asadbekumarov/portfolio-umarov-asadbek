@@ -52,6 +52,9 @@ export function useCursorSpotlight() {
       window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!isPointerFine) return;
 
+    // Respect user's motion preferences
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     window.addEventListener('mousemove', onMove, { passive: true });
   });
 

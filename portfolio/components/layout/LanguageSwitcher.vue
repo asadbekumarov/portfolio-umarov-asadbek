@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
   <div class="relative">
     <!-- Dropdown Button -->
     <button
-      class="flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg transition-colors duration-200 bg-white/[0.04] border border-white/[0.08] text-slate-200 hover:bg-white/[0.08] hover:border-white/[0.15] focus:outline-none"
+      class="flex items-center gap-1.5 min-w-[44px] min-h-[44px] px-3 py-2 rounded-lg transition-colors duration-200 bg-white/[0.04] border border-white/[0.08] text-slate-200 hover:bg-white/[0.08] hover:border-white/[0.15] focus:outline-none"
       :aria-expanded="showDropdown"
       aria-haspopup="listbox"
       @click="showDropdown = !showDropdown"
@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
           <button
             v-for="loc in availableLocales"
             :key="loc.code"
-            class="w-full flex items-center gap-3 px-3 py-2 text-sm transition-colors duration-150 text-slate-200 hover:bg-white/[0.08] focus:outline-none"
+            class="w-full flex items-center gap-3 min-h-[44px] px-3 py-2 text-sm transition-colors duration-150 text-slate-200 hover:bg-white/[0.08] focus:outline-none"
             role="option"
             :aria-selected="loc.code === currentLocale"
             @click="switchLanguage(loc.code)"
@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
             <!-- Current Indicator -->
             <svg
               v-if="loc.code === currentLocale"
-              class="w-4 h-4 text-[#0145F2] shrink-0"
+              class="w-4 h-4 text-blue-400 shrink-0"
               fill="none"
               stroke="currentColor"
               stroke-width="2.5"

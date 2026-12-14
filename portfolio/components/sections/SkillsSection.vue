@@ -206,7 +206,7 @@ import { skillCategories } from '~/data';
 <style scoped>
 @media (max-width: 380px) {
   .tag-pill {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     padding: 0.25rem 0.55rem;
   }
 }

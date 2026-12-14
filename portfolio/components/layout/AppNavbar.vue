@@ -91,14 +91,14 @@ const scrollToSection = (href: string): void => {
         <!-- Logo -->
         <a
           href="#"
-          class="group flex items-center focus-visible:outline-none shrink-0 select-none py-1"
+          class="group flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shrink-0 select-none py-1"
           aria-label="Umarov.A — back to top"
           @click.prevent="scrollToTop"
         >
           <span
-            class="font-cloudes text-2xl sm:text-3xl tracking-wide text-white group-hover:text-[#0145F2] transition-colors duration-200"
+            class="font-cloudes text-2xl sm:text-3xl tracking-wide text-white group-hover:text-blue-400 transition-colors duration-200"
           >
-            Umarov<span class="text-[#0145F2]">.A</span>
+            Umarov<span class="text-blue-500">.A</span>
           </span>
         </a>
 
@@ -107,7 +107,7 @@ const scrollToSection = (href: string): void => {
           <li v-for="link in navLinks" :key="link.href">
             <a
               :href="link.href"
-              class="relative text-sm px-3.5 py-2 rounded-lg transition-all duration-200 text-slate-200 hover:text-[#0145F2] hover:bg-white/5 focus-visible:outline-none"
+              class="relative text-sm px-3.5 py-2 rounded-lg transition-all duration-200 text-slate-200 hover:text-blue-400 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               @click.prevent="scrollToSection(link.href)"
             >
               {{ t(link.labelKey) }}
@@ -132,7 +132,7 @@ const scrollToSection = (href: string): void => {
           <LanguageSwitcher />
           <button
             type="button"
-            class="p-2.5 rounded-xl transition-all duration-200 hover:bg-white/10 active:scale-95 text-slate-200 border-none outline-none focus-visible:outline-none"
+            class="p-2.5 rounded-xl transition-all duration-200 hover:bg-white/10 active:scale-95 text-slate-200 border-none outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             :aria-label="
               isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
             "
@@ -201,7 +201,7 @@ const scrollToSection = (href: string): void => {
                 @click.prevent="scrollToSection(link.href)"
               >
                 <span
-                  class="text-lg sm:text-xl font-bold tracking-tight text-white transition-colors duration-200 group-hover:text-[#0145F2]"
+                  class="text-lg sm:text-xl font-bold tracking-tight text-white transition-colors duration-200 group-hover:text-blue-400"
                 >
                   {{ t(link.labelKey) }}
                 </span>

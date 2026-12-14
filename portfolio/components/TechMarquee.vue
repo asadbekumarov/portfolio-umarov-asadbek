@@ -97,11 +97,11 @@ const bottomItems = [
 <style scoped>
 /* ── Section ── */
 .marquee-section {
-  padding-block: 2.5rem;
+  padding-block: 1.25rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
   /* Edge fade — chap va o'ng tomonni xira qiladi */
   -webkit-mask-image: linear-gradient(
     to right,

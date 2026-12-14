@@ -53,11 +53,11 @@ useSeoMeta({
              <TechMarquee />
              <AboutSection />
              <div class="max-w-xs mx-auto h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" aria-hidden="true" />
-             <SkillsSection />
+             <ProjectsSection />
              <div class="max-w-xs mx-auto h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" aria-hidden="true" />
              <ExperienceSection />
              <div class="max-w-xs mx-auto h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" aria-hidden="true" />
-             <ProjectsSection />
+             <SkillsSection />
              <div class="max-w-xs mx-auto h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" aria-hidden="true" />
             <EducationSection />
             <div class="max-w-xs mx-auto h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" aria-hidden="true" />
